@@ -1,21 +1,25 @@
-export const environments = {
+import dotenv from 'dotenv';
 
-    local:{
-        baseUrl : 'http://localhost:8080',
+dotenv.config();
+
+const environments = {
+    local: {
+        baseUrl: 'http://localhost:8080',
     },
 
-    qa:{
-
-        baseUrl : 'https://qa.example.com',
+    qa: {
+        baseUrl: 'https://qa.example.com',
     },
-};
+} as const;
 
-export const currentEnvironment = 
+export type Environment = keyof typeof environments;
+
+export const currentEnvironment =
     process.env.TEST_ENV || 'local';
 
-if(!(currentEnvironment in environments)){
-    throw new Error(`Invalid environment: ${currentEnvironment}`);  
+if (!Object.hasOwn(environments, currentEnvironment)) {
+    throw new Error(`Invalid environment: ${currentEnvironment}`);
 }
 
-export const environmentConfig = 
-        environments[currentEnvironment as keyof typeof environments];
+export const environmentConfig =
+    environments[currentEnvironment as Environment];

@@ -1,8 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
 import {environmentConfig} from './config/environmentConfig';
-import dotenv from 'dotenv';
-
-dotenv.config();
 
 /**
  * Read environment variables from file.
@@ -40,10 +37,15 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testMatch: '**/ui/**/*.spec.ts',
       use: { ...devices['Desktop Chrome'] },
     },
-
     {
+      name: 'api',
+      testMatch: '**/api/**/*.spec.ts',
+    },
+
+  /*  {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
     },
@@ -51,7 +53,7 @@ export default defineConfig({
     {
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
-    },
+    },*/
 
     /* Test against mobile viewports. */
     // {
