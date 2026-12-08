@@ -1,34 +1,72 @@
 import { test, expect } from '../../fixtures/roleapi.fixture';
 
-test('should retrieve all roles', async ({ roleApiClient }) => {
+test.describe.serial('Role API Tests', () => {
 
-    const response = await roleApiClient.getAllRoles();
+    let createdRoleId: number;
+    const testRoleName = 'TEST_ROLE';
 
-    expect(response.status()).toBe(200);
+    test('should retrieve all roles', async ({ roleApiClient }) => {
 
-    const responseBody = await response.json();
+        const response = await roleApiClient.getAllRoles();
 
-    console.log(responseBody);
+        expect(response.status(), 'Failed to fetch all the roles').toBe(200);
 
-});
+        const responseBody = await response.json();
 
-test('get role by id', async ({ roleApiClient }) => {
+        console.log(responseBody);
 
-    // First retrieve all roles
-    const allRolesResponse = await roleApiClient.getAllRoles();
-    expect(allRolesResponse.status()).toBe(200);
+    });
 
-    const roles = await allRolesResponse.json();
+    test('get role by id', async ({ roleApiClient }) => {
 
-    // Get the ID of the first role
-    const roleId = roles[0].id;
+        // First retrieve all roles
+        const allRolesResponse = await roleApiClient.getAllRoles();
+        expect(allRolesResponse.status()).toBe(200);
 
-    // Use that ID dynamically
-    const response = await roleApiClient.getRoleById(roleId);
+        const roles = await allRolesResponse.json();
+        let randomRoleId;
 
-    expect(response.status()).toBe(200);
+        for (const role of roles) {
 
-    const responseBody = await response.json();
+            randomRoleId = role.id;
+            break;
+        }
+        const roleId = randomRoleId;
 
-    console.log(responseBody);
+        // Use that ID dynamically
+        const response = await roleApiClient.getRoleById(roleId);
+
+        expect(response.status(), 'Expected GET role by ID API to return status 200').toBe(200);
+
+        const responseBody = await response.json();
+
+        console.log(responseBody);
+    });
+
+    test('create role', async ({ roleApiClient }) => {
+
+
+        const roleRequest = {
+            name: testRoleName
+        };
+
+        // Use that ID dynamically
+        const response = await roleApiClient.createRole(roleRequest);
+
+        expect(response.status(), 'Create role is not successful').toBe(201);
+
+        const responseBody = await response.json();
+
+        console.log(responseBody);
+
+        createdRoleId = responseBody.id;
+    });
+
+    test('delete role by id', async ({ roleApiClient }) => {
+
+        const response = await roleApiClient.deleteRoleById(createdRoleId);
+
+        expect(response.status(), 'Failed to delete the role by id').toBe(204);
+
+    });
 });
