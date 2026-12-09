@@ -5,7 +5,7 @@ test.describe.serial('Role API Tests', () => {
     let createdRoleId: number;
     const testRoleName = 'TEST_ROLE';
 
-    test('should retrieve all roles', async ({ roleApiClient }) => {
+    test('get all roles', async ({ roleApiClient }) => {
 
         const response = await roleApiClient.getAllRoles();
 
@@ -68,5 +68,20 @@ test.describe.serial('Role API Tests', () => {
 
         expect(response.status(), 'Failed to delete the role by id').toBe(204);
 
+    });
+
+    test('update role by id', async ({ roleApiClient }) => {
+
+        const roleRequest = {
+            name: 'UPDATED_ROLE'
+        };
+
+        // Use that ID dynamically
+        const response = await roleApiClient.updateRole(roleRequest, 1);
+
+        expect(response.status(), 'Update role is not successful').toBe(200);
+
+        const responseBody = await response.json();
+        console.log(responseBody);
     });
 });
