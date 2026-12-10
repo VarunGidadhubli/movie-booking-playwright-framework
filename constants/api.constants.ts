@@ -21,7 +21,7 @@ export const API_END_POINTS = {
     },
 
     THEATRES: {
-        BASE: '/api/theatres',
+        BASE: '/api/theatre',
         BY_ID: (id: number) => `${API_END_POINTS.THEATRES.BASE}/${id}`,
     },
 
