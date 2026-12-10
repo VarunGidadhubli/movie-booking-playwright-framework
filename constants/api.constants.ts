@@ -29,4 +29,8 @@ export const API_END_POINTS = {
         BASE: '/api/bookings',
         BY_ID: (id: number) => `${API_END_POINTS.BOOKINGS.BASE}/${id}`,
     },
+
+    CREATEUSER: {
+        BASE: '/api/user',
+    },
 };
