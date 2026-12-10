@@ -1,23 +1,26 @@
-import {APIRequestContext} from '@playwright/test';
+import { APIRequestContext } from '@playwright/test';
 import { API_END_POINTS } from '../../../constants/api.constants';
 import { LoginRequestDTO } from '../LoginRequestDTO';
 import { LoginResponseDTO } from '../LoginResponseDTO';
+import { ApiLogger } from '../../../utils/apiLogger';
 
-export class LoginApiClient{
+export class LoginApiClient {
 
-    constructor(private readonly request : APIRequestContext){
+    constructor(private readonly request: APIRequestContext) {
 
     }
 
-    async login(loginRequestDto : LoginRequestDTO){
+    async login(loginRequestDto: LoginRequestDTO) {
 
-       const response = await this.request.post(API_END_POINTS.AUTH.LOGIN,
+        ApiLogger.logRequest('POST', API_END_POINTS.AUTH.LOGIN, loginRequestDto);
+        const response = await this.request.post(API_END_POINTS.AUTH.LOGIN,
             {
                 data: loginRequestDto
             }
         );
 
-       const responseBody = await response.json();
+        await ApiLogger.logResponse(response);
+        const responseBody = await response.json();
 
         return responseBody;
     }
